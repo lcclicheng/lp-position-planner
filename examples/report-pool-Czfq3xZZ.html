@@ -1,0 +1,37 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>LP Position Report — SOL / USDC</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}</style></head><body><h1>LP Position Report — SOL / USDC</h1>
+<p>• Pool address (Solana): `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</p>
+<p>• Generated: 2026-12-08 12:08 UTC</p>
+<p>• Data attribution: CoinGecko API (https://www.coingecko.com/en/api)</p>
+<h2>Pool analysis</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source endpoint</th></tr>
+<tr><td>Pool</td><td>SOL / USDC</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</td></tr>
+<tr><td>DEX</td><td>orca</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</td></tr>
+<tr><td>Pool reserve (USD)</td><td>$14,362,221</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</td></tr>
+<tr><td>Pool 24h volume (USD)</td><td>$76,285,516</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</td></tr>
+<tr><td>Total volume over window (USD, 31 daily candles)</td><td>$2,958,394,747</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Base price at window start (USD)</td><td>$86.34</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Base price at window end (USD)</td><td>$60.40</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Price ratio r (base vs quote, computed)</td><td>0.7005</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day (base and quote closes, computed)`</td></tr>
+<tr><td>Impermanent loss (computed)</td><td>-1.56% ($-156.38 on the position)</td><td>`IL = 2*sqrt(r)/(1+r) - 1 (constant-product model)`</td></tr>
+<tr><td>Estimated fee income over window (computed)</td><td>$5,150</td><td>`sum(daily volume) x fee tier x (position / reserve)`</td></tr>
+<tr><td>Estimated fee APR on position (computed)</td><td>626.54%</td><td>`fee income / position x 365 / window days`</td></tr>
+<tr><td>Net (fees + IL, computed)</td><td>$4,993</td><td>`fee income + IL x position size`</td></tr>
+<tr><td>Break-even at observed volume (computed)</td><td>0.9 days</td><td>`</td><td>IL</td><td>/ average daily fee income`</td></tr>
+</table>
+<h3>Assumptions</h3>
+<p>• Hypothetical position size: $10,000 (user-supplied input).</p>
+<p>• Lookback window requested: 30 days.</p>
+<p>• Fee tier used: 0.25% — source: user-supplied assumption (CoinGecko Onchain does not expose this pool&#x27;s fee tier).</p>
+<p>• Pool model: constant-product AMM (x * y = k), position spread over the full price range. For concentrated-liquidity pools (Orca Whirlpools, Raydium CLMM, Meteora DLMM) real IL for a narrow range is larger, so the IL figure here is a lower bound.</p>
+<p>• Fee income assumes the position was present for the whole window, earns the share (position size / pool reserve) of all pool fees, and the pool reserve stayed roughly constant.</p>
+<p>• Window actually used: 31 daily candles, 2026-11-08 to 2026-12-08 (UTC).</p>
+<h2>The math</h2>
+<p>• Price ratio: r = (base end / base start) / (quote end / quote start) = 0.7005</p>
+<p>• Impermanent loss: IL = 2*sqrt(r)/(1+r) - 1 = -1.56%; on a $10,000 position that is $-156.38.</p>
+<p>• Fee income = sum(daily volume) x fee tier x (position / reserve) = $2,958,394,747 x 0.25% x ($10,000 / $14,362,221) = $5,150.</p>
+<p>• Fee APR = fee income / position x 365 / window days = 626.54%.</p>
+<p>• Net = fee income + IL x position = $4,993. Break-even: 0.9 days.</p>
+<h2>Data gaps</h2>
+<p>• Fee tier not exposed by the CoinGecko Onchain pool response; using the user-supplied assumption of 0.25% — see Assumptions.</p>
+<p>This report is generated automatically from public API data for research purposes only. It is **not financial advice**. Past volume and price movement do not predict future fees or impermanent loss. Verify every figure against the cited source before acting.</p></body></html>

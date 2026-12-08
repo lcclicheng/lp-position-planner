@@ -1,0 +1,105 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>LP Pool Comparison — Wrapped SOL</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}</style></head><body><h1>LP Pool Comparison — Wrapped SOL (SOL)</h1>
+<p>• Token mint (Solana): `So11111111111111111111111111111111111111112`</p>
+<p>• Hypothetical position per pool: $10,000; window: 30 days; fee tier assumption where needed: 0.25%</p>
+<p>• Generated: 2026-12-08 12:09 UTC</p>
+<p>• Data attribution: CoinGecko API (https://www.coingecko.com/en/api)</p>
+<h2>Comparison (ranked by net, best first)</h2>
+<table>
+<tr><th>Pool</th><th>DEX</th><th>Reserve (USD)</th><th>Volume in window (USD)</th><th>Fee APR</th><th>IL</th><th>Net (USD)</th></tr>
+<tr><td>SOL / USDC</td><td>orca</td><td>$14,368,339</td><td>$2,958,421,887</td><td>626.28%</td><td>-1.61%</td><td>$4,987</td></tr>
+<tr><td>SOL / USDC</td><td>meteora</td><td>$3,620,252</td><td>$587,442,980</td><td>493.56%</td><td>-1.60%</td><td>$3,897</td></tr>
+<tr><td>QRL / SOL</td><td>pumpswap</td><td>$0.00127978</td><td>$27,957,457</td><td>unavailable</td><td>-0.14%</td><td>unavailable</td></tr>
+</table>
+<h2>Verdict</h2>
+<p>Best of the compared pools: SOL / USDC (orca) — fees covered the observed impermanent loss, net $4,987 on the position over the window. Worst: SOL / USDC (meteora) at $3,897 net.</p>
+<h2>Pool detail 1 — SOL / USDC</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source endpoint</th></tr>
+<tr><td>Pool</td><td>SOL / USDC</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</td></tr>
+<tr><td>DEX</td><td>orca</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</td></tr>
+<tr><td>Pool reserve (USD)</td><td>$14,368,339</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</td></tr>
+<tr><td>Pool 24h volume (USD)</td><td>$76,321,290</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`</td></tr>
+<tr><td>Total volume over window (USD, 31 daily candles)</td><td>$2,958,421,887</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Base price at window start (USD)</td><td>$86.34</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Base price at window end (USD)</td><td>$60.25</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Price ratio r (base vs quote, computed)</td><td>0.6971</td><td>`GET /onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day (base and quote closes, computed)`</td></tr>
+<tr><td>Impermanent loss (computed)</td><td>-1.61% ($-160.63 on the position)</td><td>`IL = 2*sqrt(r)/(1+r) - 1 (constant-product model)`</td></tr>
+<tr><td>Estimated fee income over window (computed)</td><td>$5,147</td><td>`sum(daily volume) x fee tier x (position / reserve)`</td></tr>
+<tr><td>Estimated fee APR on position (computed)</td><td>626.28%</td><td>`fee income / position x 365 / window days`</td></tr>
+<tr><td>Net (fees + IL, computed)</td><td>$4,987</td><td>`fee income + IL x position size`</td></tr>
+<tr><td>Break-even at observed volume (computed)</td><td>0.9 days</td><td>`</td><td>IL</td><td>/ average daily fee income`</td></tr>
+</table>
+<h3>Assumptions</h3>
+<p>• Hypothetical position size: $10,000 (user-supplied input).</p>
+<p>• Lookback window requested: 30 days.</p>
+<p>• Fee tier used: 0.25% — source: user-supplied assumption (CoinGecko Onchain does not expose this pool&#x27;s fee tier).</p>
+<p>• Pool model: constant-product AMM (x * y = k), position spread over the full price range. For concentrated-liquidity pools (Orca Whirlpools, Raydium CLMM, Meteora DLMM) real IL for a narrow range is larger, so the IL figure here is a lower bound.</p>
+<p>• Fee income assumes the position was present for the whole window, earns the share (position size / pool reserve) of all pool fees, and the pool reserve stayed roughly constant.</p>
+<p>• Window actually used: 31 daily candles, 2026-11-08 to 2026-12-08 (UTC).</p>
+<h2>The math</h2>
+<p>• Price ratio: r = (base end / base start) / (quote end / quote start) = 0.6971</p>
+<p>• Impermanent loss: IL = 2*sqrt(r)/(1+r) - 1 = -1.61%; on a $10,000 position that is $-160.63.</p>
+<p>• Fee income = sum(daily volume) x fee tier x (position / reserve) = $2,958,421,887 x 0.25% x ($10,000 / $14,368,339) = $5,147.</p>
+<p>• Fee APR = fee income / position x 365 / window days = 626.28%.</p>
+<p>• Net = fee income + IL x position = $4,987. Break-even: 0.9 days.</p>
+<h2>Pool detail 2 — SOL / USDC</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source endpoint</th></tr>
+<tr><td>Pool</td><td>SOL / USDC</td><td>`GET /onchain/networks/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6`</td></tr>
+<tr><td>DEX</td><td>meteora</td><td>`GET /onchain/networks/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6`</td></tr>
+<tr><td>Pool reserve (USD)</td><td>$3,620,252</td><td>`GET /onchain/networks/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6`</td></tr>
+<tr><td>Pool 24h volume (USD)</td><td>$34,526,852</td><td>`GET /onchain/networks/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6`</td></tr>
+<tr><td>Total volume over window (USD, 31 daily candles)</td><td>$587,442,980</td><td>`GET /onchain/networks/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Base price at window start (USD)</td><td>$86.51</td><td>`GET /onchain/networks/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Base price at window end (USD)</td><td>$60.38</td><td>`GET /onchain/networks/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Price ratio r (base vs quote, computed)</td><td>0.6979</td><td>`GET /onchain/networks/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6/ohlcv/day (base and quote closes, computed)`</td></tr>
+<tr><td>Impermanent loss (computed)</td><td>-1.60% ($-159.53 on the position)</td><td>`IL = 2*sqrt(r)/(1+r) - 1 (constant-product model)`</td></tr>
+<tr><td>Estimated fee income over window (computed)</td><td>$4,057</td><td>`sum(daily volume) x fee tier x (position / reserve)`</td></tr>
+<tr><td>Estimated fee APR on position (computed)</td><td>493.56%</td><td>`fee income / position x 365 / window days`</td></tr>
+<tr><td>Net (fees + IL, computed)</td><td>$3,897</td><td>`fee income + IL x position size`</td></tr>
+<tr><td>Break-even at observed volume (computed)</td><td>1.2 days</td><td>`</td><td>IL</td><td>/ average daily fee income`</td></tr>
+</table>
+<h3>Assumptions</h3>
+<p>• Hypothetical position size: $10,000 (user-supplied input).</p>
+<p>• Lookback window requested: 30 days.</p>
+<p>• Fee tier used: 0.25% — source: user-supplied assumption (CoinGecko Onchain does not expose this pool&#x27;s fee tier).</p>
+<p>• Pool model: constant-product AMM (x * y = k), position spread over the full price range. For concentrated-liquidity pools (Orca Whirlpools, Raydium CLMM, Meteora DLMM) real IL for a narrow range is larger, so the IL figure here is a lower bound.</p>
+<p>• Fee income assumes the position was present for the whole window, earns the share (position size / pool reserve) of all pool fees, and the pool reserve stayed roughly constant.</p>
+<p>• Window actually used: 31 daily candles, 2026-11-08 to 2026-12-08 (UTC).</p>
+<h2>The math</h2>
+<p>• Price ratio: r = (base end / base start) / (quote end / quote start) = 0.6979</p>
+<p>• Impermanent loss: IL = 2*sqrt(r)/(1+r) - 1 = -1.60%; on a $10,000 position that is $-159.53.</p>
+<p>• Fee income = sum(daily volume) x fee tier x (position / reserve) = $587,442,980 x 0.25% x ($10,000 / $3,620,252) = $4,057.</p>
+<p>• Fee APR = fee income / position x 365 / window days = 493.56%.</p>
+<p>• Net = fee income + IL x position = $3,897. Break-even: 1.2 days.</p>
+<h2>Pool detail 3 — QRL / SOL</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source endpoint</th></tr>
+<tr><td>Pool</td><td>QRL / SOL</td><td>`GET /onchain/networks/solana/pools/FkUatvvWa1SPvRxSvQxfnJJgpiWMPmGe9JyMRjrLVxkH`</td></tr>
+<tr><td>DEX</td><td>pumpswap</td><td>`GET /onchain/networks/solana/pools/FkUatvvWa1SPvRxSvQxfnJJgpiWMPmGe9JyMRjrLVxkH`</td></tr>
+<tr><td>Pool reserve (USD)</td><td>$0.00127978</td><td>`GET /onchain/networks/solana/pools/FkUatvvWa1SPvRxSvQxfnJJgpiWMPmGe9JyMRjrLVxkH`</td></tr>
+<tr><td>Pool 24h volume (USD)</td><td>$27,889,077</td><td>`GET /onchain/networks/solana/pools/FkUatvvWa1SPvRxSvQxfnJJgpiWMPmGe9JyMRjrLVxkH`</td></tr>
+<tr><td>Total volume over window (USD, 2 daily candles)</td><td>$27,957,457</td><td>`GET /onchain/networks/solana/pools/FkUatvvWa1SPvRxSvQxfnJJgpiWMPmGe9JyMRjrLVxkH/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Base price at window start (USD)</td><td>$0.00012829</td><td>`GET /onchain/networks/solana/pools/FkUatvvWa1SPvRxSvQxfnJJgpiWMPmGe9JyMRjrLVxkH/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Base price at window end (USD)</td><td>$0.00014264</td><td>`GET /onchain/networks/solana/pools/FkUatvvWa1SPvRxSvQxfnJJgpiWMPmGe9JyMRjrLVxkH/ohlcv/day?token=base&amp;currency=usd`</td></tr>
+<tr><td>Price ratio r (base vs quote, computed)</td><td>1.1135</td><td>`GET /onchain/networks/solana/pools/FkUatvvWa1SPvRxSvQxfnJJgpiWMPmGe9JyMRjrLVxkH/ohlcv/day (base and quote closes, computed)`</td></tr>
+<tr><td>Impermanent loss (computed)</td><td>-0.14% ($-14.43 on the position)</td><td>`IL = 2*sqrt(r)/(1+r) - 1 (constant-product model)`</td></tr>
+</table>
+<h3>Assumptions</h3>
+<p>• Hypothetical position size: $10,000 (user-supplied input).</p>
+<p>• Lookback window requested: 30 days.</p>
+<p>• Fee tier used: 0.25% — source: user-supplied assumption (CoinGecko Onchain does not expose this pool&#x27;s fee tier).</p>
+<p>• Pool model: constant-product AMM (x * y = k), position spread over the full price range. For concentrated-liquidity pools (Orca Whirlpools, Raydium CLMM, Meteora DLMM) real IL for a narrow range is larger, so the IL figure here is a lower bound.</p>
+<p>• Fee income assumes the position was present for the whole window, earns the share (position size / pool reserve) of all pool fees, and the pool reserve stayed roughly constant.</p>
+<p>• Window actually used: 2 daily candles, 2026-12-07 to 2026-12-08 (UTC).</p>
+<h2>The math</h2>
+<p>• Price ratio: r = (base end / base start) / (quote end / quote start) = 1.1135</p>
+<p>• Impermanent loss: IL = 2*sqrt(r)/(1+r) - 1 = -0.14%; on a $10,000 position that is $-14.43.</p>
+<p>• Fee income: unavailable (missing volume or reserve — see Data gaps).</p>
+<h2>Data gaps</h2>
+<p>• [SOL / USDC] Fee tier not exposed by the CoinGecko Onchain pool response; using the user-supplied assumption of 0.25% — see Assumptions.</p>
+<p>• [SOL / USDC] Fee tier not exposed by the CoinGecko Onchain pool response; using the user-supplied assumption of 0.25% — see Assumptions.</p>
+<p>• [QRL / SOL] Fee tier not exposed by the CoinGecko Onchain pool response; using the user-supplied assumption of 0.25% — see Assumptions.</p>
+<p>• [QRL / SOL] Pool OHLCV history covers only 2 daily candles, fewer than the requested 30-day window (the pool may be younger than the window); all figures describe the shorter window actually returned.</p>
+<p>• [QRL / SOL] Pool reserve ($0.00127978) is smaller than the hypothetical position ($10,000): the share-of-liquidity fee model is not meaningful for this pool, so fee income, fee APR and net were not computed.</p>
+<p>This report is generated automatically from public API data for research purposes only. It is **not financial advice**. Past volume and price movement do not predict future fees or impermanent loss. Verify every figure against the cited source before acting.</p></body></html>
