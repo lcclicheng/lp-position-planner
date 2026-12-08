@@ -20,7 +20,7 @@ from scratch during the hackathon window (from 1 Dec 2026); it is a
 different project from the Token Due-Diligence Agent entered in the AI
 Agents track of the same hackathon.
 
-**Demo video:** [link placeholder — added after recording]
+**Demo video:** https://www.youtube.com/watch?v=GZz3VNREziw
 
 ## Quick start (judges: this is all you need)
 

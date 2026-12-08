@@ -9,7 +9,7 @@ LP Position Planner
 - Builder: Ernest Li
 - X handle: [@rillvela](https://x.com/rillvela)
 - GitHub repo: https://github.com/lcclicheng/lp-position-planner
-- Live demo: the repo itself (CLI tool) + live example reports in `examples/`; demo video: [VIDEO LINK — added after recording]
+- Live demo: the repo itself (CLI tool) + live example reports in `examples/`; demo video: https://www.youtube.com/watch?v=GZz3VNREziw
 
 ## One-line description
 A planner that tells a Solana LP whether a pool position is worth it — estimated fee income versus impermanent loss, computed from the pool's real CoinGecko Onchain volume and price history, with every figure cited to its endpoint and every formula shown.
